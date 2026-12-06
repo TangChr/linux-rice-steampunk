@@ -59,7 +59,14 @@ PanelWindow {
             spacing: 8
 
             Repeater {
-                model: Hyprland.toplevels
+                model: Hyprland.toplevels.values.filter(toplevel => {
+                    const ipc = toplevel.lastIpcObject
+
+                    return ipc
+                        && ipc.mapped === true
+                        && ipc.class
+                        && ipc.class.trim() !== ""
+                })
 
                 delegate: Item {
                     id: appItem
@@ -94,7 +101,7 @@ PanelWindow {
                             return "code"
 
                         default:
-                            return "application-x-executable"
+                            return ""
                         }
                     }
 

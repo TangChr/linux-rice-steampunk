@@ -115,10 +115,15 @@ PopupWindow {
 
                         // Audio activity visualization
                         Rectangle {
-                            width: parent.width * peakMonitor.peak
-                            height: parent.height
+                            // Never allow the visualizer to exceed the configured volume.
+                            width: parent.width * Math.min(
+                                peakMonitor.peak,
+                                volumeSlider.visualPosition
+                            )
 
+                            height: parent.height
                             radius: 3
+
                             color: theme.brass
                             opacity: root.sink?.audio?.muted ? 0.1 : 0.65
 
